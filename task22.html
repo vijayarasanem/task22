@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Object Demo</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+
+    /* Clean modern gradient */
+    background: linear-gradient(135deg, black,red,black);
+}
+
+.container {
+    background: black;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+h3 {
+    color: red;
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON BASE */
+button {
+    margin: 6px;
+    padding: 8px 14px;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* NICE COLOR COMBO */
+.createBtn {
+    background: #4CAF50; /* green */
+}
+
+.updateBtn {
+    background: #FF9800; /* orange */
+}
+
+.helloBtn {
+    background: #2196F3; /* blue */
+}
+
+/* HOVER */
+button:hover {
+    opacity: 0.85;
+}
+
+#output {
+    margin-top: 12px;
+    font-weight: bold;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h3>Object Demo</h3>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="number" id="age" placeholder="Enter Age">
+
+    <br>
+    <button class="createBtn" onclick="createObj()">Create</button>
+    <button class="updateBtn" onclick="updateAge()">Increase Age</button>
+    <button class="helloBtn" onclick="hello()">Say Hello</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+
+let person = {
+    name: "",
+    age: 0,
+    sayHello: function() {
+        return "Hello, I am " + this.name + " (" + this.age + ")";
+    }
+};
+
+function createObj() {
+    person.name = document.getElementById("name").value;
+    person.age = document.getElementById("age").value;
+
+    document.getElementById("output").innerText = "Object Created!";
+}
+
+function updateAge() {
+    person.age++;
+
+    document.getElementById("output").innerText =
+        "Age Updated: " + person.age;
+}
+
+function hello() {
+    document.getElementById("output").innerText =
+        person.sayHello();
+}
+
+</script>
+
+</body>
+</html>
